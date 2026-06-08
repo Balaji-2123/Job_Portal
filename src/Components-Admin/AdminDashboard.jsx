@@ -16,6 +16,8 @@ import Tickets from '../assets/AdminAssets/Tickets.png'
 import TicketsACT from '../assets/AdminAssets/TicketsActive.png'
 import Settings from '../assets/AdminAssets/Settings.png'
 import SettingsAct from '../assets/AdminAssets/SettingsActive.png'
+import Blogpost from '../assets/AdminAssets/blog_white_admin.png'
+import BlogpostAct from '../assets/AdminAssets/blog_yellow_admin.png'
 import Memberships from '../assets/AdminAssets/Membership.png'
 import MembershipsAct from '../assets/AdminAssets/MembershipActive.png'
 import { EHeader } from '../Components-Employer/EHeader'
@@ -69,12 +71,6 @@ export const AdminDashboard = () => {
 
     const jobAds = jobs.filter(job => job.isHighlighted === true)
 
-    // const jobAds = [
-    //     { title: "Investment ESG Analyst", code: "W1", new: 185, waiting: 0, total: 250 },
-    //     { title: "Finance Analyst", code: "W1", new: 120, waiting: 20, total: 180 },
-    //     { title: "Marketing Specialist", code: "W1", new: 140, waiting: 15, total: 210 },
-    //     { title: "Software Engineer", code: "W1", new: 135, waiting: 25, total: 200 },
-    // ];
     const adminStatsData = [
         { title: "Total Users", icon: YellowProfile, value: "245", trend: "8.2%", isUp: true },
         { title: "Total Jobs Posted", icon: TotalJobsPosted, value: "245", trend: "8.2%", isUp: true, },
@@ -187,18 +183,18 @@ export const AdminDashboard = () => {
                                 <div className='Enav-item'>Support Hub</div>
                             </div>
                         </div>
+                        <div onClick={() => {setActiveTab('Blog Post'); setShowHighlightedJobs(false)}} className={activetab === "Blog Post" ? "Admin-Active" : 'Admin-Navbar'}>
+                            <div className='Admin-Navbox'>
+                                {activetab === "Blog Post" ? <img src={BlogpostAct} width={15} height={15} alt="dashboard" />
+                                    : <img src={Blogpost} width={15} height={15} alt="settings" />}
+                                <div className='Enav-item'>Blog Post</div>
+                            </div>
+                        </div>
                         <div onClick={() => {setActiveTab('settings'); setShowHighlightedJobs(false)}} className={activetab === "settings" ? "Admin-Active" : 'Admin-Navbar'}>
                             <div className='Admin-Navbox'>
                                 {activetab === "settings" ? <img src={SettingsAct} width={15} height={15} alt="dashboard" />
                                     : <img src={Settings} width={15} height={15} alt="settings" />}
                                 <div className='Enav-item'>Settings</div>
-                            </div>
-                        </div>
-                        <div onClick={() => {setActiveTab('Blog Post'); setShowHighlightedJobs(false)}} className={activetab === "Blog Post" ? "Admin-Active" : 'Admin-Navbar'}>
-                            <div className='Admin-Navbox'>
-                                {activetab === "Blog Post" ? <img src={SettingsAct} width={15} height={15} alt="dashboard" />
-                                    : <img src={Settings} width={15} height={15} alt="settings" />}
-                                <div className='Enav-item'>Blog Post</div>
                             </div>
                         </div>
                     </div>
@@ -238,8 +234,6 @@ export const AdminDashboard = () => {
                                         width: '100%',
                                         height: 400,
                                         borderRadius: '15px',
-                                        // boxShadow: '0px 0px 15px rgba(0,0,0,0.05)'
-                                        // border: '1px solid black'
                                     }}>
                                         <h2 style={{ fontFamily: 'sans-serif', color: '#333', marginBottom: '20px', paddingLeft: "40px" }}>Job Postings</h2>
 
@@ -266,7 +260,6 @@ export const AdminDashboard = () => {
                                                         ticks={[0, 100, 200, 300, 400, 500, 600]}
                                                     />
 
-                                                    {/* background "track" effect using background property */}
                                                     <Bar
                                                         dataKey="postings"
                                                         fill="#3b82f6"  // The green color
@@ -306,10 +299,6 @@ export const AdminDashboard = () => {
                                                         <p style={{ margin: "0", fontSize: "11px", color: "rgb(95, 94, 94)", fontWeight: "600" }}>{job.highlightOn}</p>
 
                                                     </div>
-                                                    {/* <div className="Ads-Count-Cont">
-                                                    <p className="Ads-Count">{job.total}</p>
-                                                    <span>Total</span>
-                                                </div> */}
                                                 </div>
                                             </div>
                                         ))}

@@ -16,13 +16,12 @@
 }
 
 .EAside{
-
+    height: 100vh;
     background-color: #01325D;
     border: 1px solid black;
-    border-radius: 7px;
     height: fit-content;
     position: sticky;
-    top: 120px;
+    top: 0px;
     color: white;
     min-width: 300px;
 }
