@@ -2,20 +2,25 @@ import React, { useState } from 'react';
 import './AdminCreateBlog.css';
 import { AdminHeader } from './AdminHeader';
 import { useJobs } from '../JobContext';
-
-
+ 
+ 
 export const AdminCreateBlog = ({ setmode }) => {
+
   const { publishedBlogs, setPublishedBlogs } = useJobs();
+
   const initialCategories = Object.keys(publishedBlogs).map((catName) => ({
-    id: catName,
-    label: catName
+  id: catName,
+  label: catName
   }));
+  
   const [categories, setCategories] = useState(initialCategories);
 
   const [isAdding, setIsAdding] = useState(false);
   const [newCategoryName, setNewCategoryName] = useState('');
   const [isModalOpen, setIsModalOpen] = useState(false);
 
+  
+ 
   const [formData, setFormData] = useState({
     blogTitle: '',
     blogDescription: '',
